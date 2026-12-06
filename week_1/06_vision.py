@@ -44,24 +44,24 @@ def send_image_to_claude(base64_string):
             print(block.text)
 
 
-def create_image_message(image_path): 
-    with open(image_path, "rb") as image_file: 
-        binary_data = image_file.read()
+# def create_image_message(image_path): 
+#     with open(image_path, "rb") as image_file: 
+#         binary_data = image_file.read()
 
-    base_64_encoded_data = base64.b64encode(binary_data)
-    base64_string = base_64_encoded_data.decode("utf-8")
-    mime_type, _ = mimetypes.guess_type(image_path)
+#     base_64_encoded_data = base64.b64encode(binary_data)
+#     base64_string = base_64_encoded_data.decode("utf-8")
+#     mime_type, _ = mimetypes.guess_type(image_path)
 
-    image_block = {
-        "type": "image", 
-        "source": {
-            "type": "base64", 
-            "media_type": mime_type,
-            "data": base64_string
-        }
-    } 
+#     image_block = {
+#         "type": "image", 
+#         "source": {
+#             "type": "base64", 
+#             "media_type": mime_type,
+#             "data": base64_string
+#         }
+#     } 
 
-    return image_block
+#     return image_block
 
 def sending_multiple_images(): 
     messages = [
@@ -150,6 +150,73 @@ def counting_number_of_people_in_image():
             print(block.text)
 
 
+research_pager_pages = [
+    "/Users/iftekarhossain/Documents/AI_Engineering/week_1/image1.png",
+    "/Users/iftekarhossain/Documents/AI_Engineering/week_1/image2.png",
+    "/Users/iftekarhossain/Documents/AI_Engineering/week_1/image3.png",
+    "/Users/iftekarhossain/Documents/AI_Engineering/week_1/image4.png",
+    "/Users/iftekarhossain/Documents/AI_Engineering/week_1/image5.png" 
+]
+
+def create_image_message(image_path): 
+    with open(image_path, "rb") as image_file:
+        binary_file = image_file.read()
+
+    base64_string = base64.b64encode(binary_file).decode("utf-8")
+    mime_type, _ = mimetypes.guess_type(image_path)
+
+    image_block = {
+        "type": "image", 
+        "source": {
+            "type": "base64", 
+            "media_type": mime_type, 
+            "data": base64_string
+        }
+    }
+
+    return image_block
+
+def transcribe_single_page(image_path): 
+    message = [
+        {
+            "role": "user",
+            "content": [
+                create_image_message(image_path),
+                {"type": "text", "text": "transcribe the text from this page of a research paper as accurately as possible."}
+            ]
+        }
+    ]
+
+    response = client.messages.create(
+        model="claude-haiku-5-5",
+        max_tokens=4000,
+        messages=message
+    )
+
+    return "".join(b.text for b in response.content if b.type == "text")
+
+
+def summarize_paper(pages):
+    complete_paper_text = ""
+
+    for page in pages: 
+        print("Trianscribing page ", page)
+        complete_paper_text += transcribe_single_page(page)
+        
+    response = client.messages.create(
+        model="claude-haiku-5-5",
+        max_tokens=4000,
+        messages=[
+            {
+                "role": "user", 
+                "content": f"This is the transcribed contents of a research paper <paper>{complete_paper_text}</paper>.  Please summarize this paper for a non-research audience in at least 3 paragraphs.  Make to sure explain any abbreviations or technical jargon, and use analogies when possible"
+            }
+        ]
+    )
+
+    print("".join(b.text for b in response.content if b.type == "text"))
+    
+
 
 if __name__ == "__main__": 
-    counting_number_of_people_in_image()
+    summarize_paper(research_pager_pages)

@@ -61,6 +61,31 @@ def customer_complaint_classifier(ticket: Ticket) -> Triage:
     raise TriageError("Sorry, we couldn't process this ticket automatically. A human agent will review it.")
 
 
+def stream_customer_complaint_classifier(ticket: Ticket):
+    for attempt in range(2): 
+        full_text = ""
+
+        try: 
+            with client.messages.stream(
+                model="claude-haiku-5-5",
+                max_tokens=1000,
+                system="You are a customer service agent who is good at classifying customer complaints. Classify the complaint by category and urgency, and write a draft reply.",
+                messages=[{"role": "user", "content": ticket.text}],
+                output_format=Triage
+            ) as stream: 
+                for text in stream.text_stream:
+                    full_text += text
+                    yield text
+                    
+            Triage.model_validate_json(full_text)
+            return
+        except (ValidationError, anthropic.APIError) as e:
+            if attempt == 0:
+                yield "\n[retrying...]\n"
+                continue
+            yield f"\n[error] Sorry, we couldn't process this ticket automatically: {type(e).__name__}"
+
+
 if __name__ == "__main__":
     try:
         ticket = Ticket(text="Hi, I was charged twice for my subscription this month and nobody has replied to my email.")

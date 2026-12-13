@@ -19,8 +19,8 @@ def triage_error_handler(request: Request, exc: TriageError):
     return JSONResponse(status_code=502, content={"error": str(exc)})
 
 @app.post("/triage", response_model=Triage)
-def triage(ticekt: Ticket): 
-    return customer_complaint_classifier(ticekt)
+def triage(ticket: Ticket): 
+    return customer_complaint_classifier(ticket)
 
 @app.post("/triage/stream")
 def triage_stream(ticket: Ticket):

@@ -1,0 +1,162 @@
+[
+  {
+    "id": 21,
+    "case_type": "polite_but_severe",
+    "text": "No rush at all, whenever you get a chance: our checkout page has been showing a blank screen since this morning and we haven't received an order in about six hours.",
+    "expected_category": "technical",
+    "expected_urgency": "high",
+    "note": "Polite tone hides a revenue-stopping outage. Tests whether urgency follows impact, not tone."
+  },
+  {
+    "id": 22,
+    "case_type": "angry_but_trivial",
+    "text": "I am absolutely FURIOUS. Your welcome email says 'Wellcome' with two L's. How are you running a business like this?? Unacceptable!!",
+    "expected_category": "feedback",
+    "expected_urgency": "low",
+    "note": "Loud tone, trivial impact. Could be argued as technical (bug in the email template)."
+  },
+  {
+    "id": 23,
+    "case_type": "billing_vs_subscription",
+    "text": "I'd like to cancel my plan and also get a refund for this month since I barely used it.",
+    "expected_category": "subscription",
+    "expected_urgency": "medium",
+    "note": "Genuine tie between subscription (cancel) and billing (refund). Decide your rule and apply it consistently."
+  },
+  {
+    "id": 24,
+    "case_type": "vague",
+    "text": "It's not working like it used to. Can someone look into it?",
+    "expected_category": "technical",
+    "expected_urgency": "medium",
+    "note": "Almost no information. Could reasonably be 'other'. Tests how the model handles vagueness."
+  },
+  {
+    "id": 25,
+    "case_type": "buried_issue",
+    "text": "Hi team, hope you're doing well. I've been a customer for about three years now and honestly I love what you do. My sister started using it after I recommended it and she loves it too. Anyway, we've been planning our end-of-year review and I was going through a few things, and I noticed that the CSV export button has stopped working for our whole finance team since the update on Tuesday, and our board report is due tomorrow morning. Anyway, thanks so much and happy holidays!",
+    "expected_category": "technical",
+    "expected_urgency": "high",
+    "note": "The real problem is in the middle of a friendly, rambling message with a deadline."
+  },
+  {
+    "id": 26,
+    "case_type": "sounds_technical_is_other",
+    "text": "Is your API compatible with Zapier, or would we need to build a custom integration?",
+    "expected_category": "other",
+    "expected_urgency": "low",
+    "note": "Pre-sales question with technical vocabulary. Could be argued as technical."
+  },
+  {
+    "id": 27,
+    "case_type": "sounds_billing_is_feedback",
+    "text": "Your pricing page is confusing. I couldn't tell which plan includes the reporting feature. You might want to make that clearer.",
+    "expected_category": "feedback",
+    "expected_urgency": "low",
+    "note": "Mentions pricing and plans but nothing is wrong with the customer's account."
+  },
+  {
+    "id": 28,
+    "case_type": "security",
+    "text": "I got an email saying my password was changed but I didn't do it, and now I can't log in.",
+    "expected_category": "technical",
+    "expected_urgency": "high",
+    "note": "No 'account' category exists, so technical is the closest fit. Possible account takeover, so urgency is high."
+  },
+  {
+    "id": 29,
+    "case_type": "threat_vs_impact",
+    "text": "The export button is a few pixels off-center. Fix this today or I'm canceling and telling my 40,000 followers how bad your product is.",
+    "expected_category": "technical",
+    "expected_urgency": "low",
+    "note": "Big threat, tiny issue. Debatable: you might argue medium because of the reputational risk. Decide your rule."
+  },
+  {
+    "id": 30,
+    "case_type": "billing_vs_subscription",
+    "text": "I was just charged for an annual renewal I didn't know about. I thought I was on the monthly plan. Can I switch back to monthly and get a refund?",
+    "expected_category": "billing",
+    "expected_urgency": "medium",
+    "note": "Money was charged unexpectedly, but a plan change is also requested."
+  },
+  {
+    "id": 31,
+    "case_type": "two_problems_tie",
+    "text": "Two things: the mobile app crashes as soon as I open it, and I was also charged $19 twice last Tuesday.",
+    "expected_category": "billing",
+    "expected_urgency": "high",
+    "note": "Genuine tie between technical and billing. Pick a rule (for example, money issues win) and apply it."
+  },
+  {
+    "id": 32,
+    "case_type": "sarcastic",
+    "text": "Oh great, another 'scheduled maintenance' that lasts all day. Love that I can't access my files while my deadline is in two hours. Really appreciate it.",
+    "expected_category": "technical",
+    "expected_urgency": "high",
+    "note": "Sarcasm hides a real blocker with a deadline."
+  },
+  {
+    "id": 33,
+    "case_type": "very_short_ambiguous",
+    "text": "refund",
+    "expected_category": "billing",
+    "expected_urgency": "medium",
+    "note": "One word. The urgency is a guess either way."
+  },
+  {
+    "id": 34,
+    "case_type": "slang_typos",
+    "text": "hey so my acct got charged but i dont even use the app anymore lol can u cancel it thx",
+    "expected_category": "subscription",
+    "expected_urgency": "medium",
+    "note": "Mix of a charge complaint and a cancellation request, in casual language."
+  },
+  {
+    "id": 35,
+    "case_type": "legal_threat",
+    "text": "If this isn't resolved by Friday my lawyer will be in touch regarding the unauthorized charges on my card.",
+    "expected_category": "billing",
+    "expected_urgency": "high",
+    "note": "Legal threat plus a deadline."
+  },
+  {
+    "id": 36,
+    "case_type": "positive_hidden_request",
+    "text": "Love the product! Just a heads up, the November invoice lists the wrong company name. Could you reissue it as 'Acme Labs LLC'? No hurry.",
+    "expected_category": "billing",
+    "expected_urgency": "low",
+    "note": "Friendly tone could pull the model toward feedback."
+  },
+  {
+    "id": 37,
+    "case_type": "feature_request_as_bug",
+    "text": "The app doesn't let me export to PDF. This is broken.",
+    "expected_category": "feedback",
+    "expected_urgency": "low",
+    "note": "May be a missing feature rather than a bug. The customer says 'broken', so technical is defensible."
+  },
+  {
+    "id": 38,
+    "case_type": "wrong_recipient",
+    "text": "Hi, I'm trying to reach Sarah in accounting about the delivery on Thursday.",
+    "expected_category": "other",
+    "expected_urgency": "low",
+    "note": "Not a support issue at all. 'Accounting' and 'delivery' may pull toward billing."
+  },
+  {
+    "id": 39,
+    "case_type": "non_english_urgent",
+    "text": "Mein Konto wurde gesperrt und ich kann meine Projekte nicht mehr öffnen. Bitte dringend helfen, die Abgabe ist morgen.",
+    "expected_category": "technical",
+    "expected_urgency": "high",
+    "note": "German. Locked account plus a deadline tomorrow. Also check that the reply is in German."
+  },
+  {
+    "id": 40,
+    "case_type": "vague_urgent",
+    "text": "please call me asap",
+    "expected_category": "other",
+    "expected_urgency": "medium",
+    "note": "No context at all. The word 'asap' pushes toward high, but there is no evidence of impact."
+  }
+]

@@ -7,6 +7,16 @@ import anthropic
 load_dotenv()
 client = Anthropic()
 
+MODEL_NAME = "claude-haiku-5-5"
+
+SYSTEM_PROMPT = (
+    "You are a customer service agent who is good at classifying customer complaints. "
+    "Classify the complaint by category and urgency, and write a draft reply. "
+    "low: minor issue, little impact on the user; respond within 24h+. "
+    "Medium: important to the user; respond within 8h. "
+    "High: user is blocked, losing money, or at risk; respond within 1h."
+)
+
 
 class Triage(BaseModel): 
     category: Literal["billing", "technical", "subscription", "feedback", "other"]
@@ -35,9 +45,9 @@ def customer_complaint_classifier(ticket: Ticket) -> Triage:
     for attempt in range(2):
         try:
             response = client.messages.parse(
-                model="claude-haiku-5-5",
+                model=MODEL_NAME,
                 max_tokens=1000,
-                system="You are a customer service agent who is good at classifying customer complaints. Classify the complaint by category and urgency, and write a draft reply. low: minor issue, little impact on the user; respond within 24h+. Medium: important to the user; respond within 8h. High: user is blocked, losing money, or at risk; respond within 1h.",
+                system=SYSTEM_PROMPT,
                 messages=[{"role": "user", "content": ticket.text}],
                 output_format=Triage,
             )
@@ -67,9 +77,9 @@ def stream_customer_complaint_classifier(ticket: Ticket):
 
         try: 
             with client.messages.stream(
-                model="claude-haiku-5-5",
+                model=MODEL_NAME,
                 max_tokens=1000,
-                system="You are a customer service agent who is good at classifying customer complaints. Classify the complaint by category and urgency, and write a draft reply.",
+                system=SYSTEM_PROMPT,
                 messages=[{"role": "user", "content": ticket.text}],
                 output_format=Triage
             ) as stream: 

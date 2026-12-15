@@ -1,0 +1,144 @@
+{
+  "model": "claude-haiku-5-5",
+  "ticket": "Hi, my order 1002 still hasn't shipped and my card shows a $149 hold! What is going on?",
+  "iterations": 4,
+  "final_triage": {
+    "category": "billing",
+    "urgency": "high",
+    "draft_reply": "Hi, thank you for reaching out, and I'm sorry for the delay and the worry this has caused. I looked up your order (ORD-1002, Hardware Starter Kit, $149.00). It has not shipped because the payment did not complete. Your bank placed a temporary pre-authorization hold of $149, but the final charge failed. This usually happens when the card has expired, the billing ZIP code doesn't match the card, or the payment was flagged by a fraud check. To fix this, please go to Billing Settings and update your payment method, or confirm that your billing ZIP code is correct. Once that's done, your order will ship within 24 hours. The temporary hold should drop off your card within 3 to 5 business days after that. If you run into any trouble updating your payment details, reply here and we will help you right away."
+  },
+  "error": null,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hi, my order 1002 still hasn't shipped and my card shows a $149 hold! What is going on?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSgAcKEAgUGAI4AUIIdGhpbmtpbmcSDDxMJgmc0HOuKYnVChoMOV4qKE2TGKomHXAxIjC9m2rvT0NCdc5Lpct+A467foWqgeZo9HNLkHJxHpEmHw0ekW0N+bNKjBPpWawzIMIqnQa5Uag7p4fLyHrr8oVAtAB3dWksv1bO+wjPFCRQj+JMGafFeo41Nct/Tr5RtksbQS3/Ha2+KG4rPUh4QCUpAlOYh1VKnABWPNmhrhSeu/TKJCcGSAzYPf+3Y00sjfW7C+BD+Qjt9nVNVVmbztvnaRLMI2/zxBEn0t7SgQpX27e7NQPOhIhnsMlPthD++NPv16Emnv8KWXiPU4FQShwM1wBgZLuSBoTc9pLhbtM4wJLP9EyBEjNNvxmkeRp1HPPCVB/R6DUqq1eEX81a8F/sj3h/L0mSDlMpOtBlrO4ullDLk3nTAWsnjYhOOm3hV4s7eSCppayhIwuJc0sUE0P8Px5AGtM5D1j8gzHey5U6IdRmg5nVf4jGJeFo3D12ga9oeiGFNldiRg8TYFWvkFgJqp9TdjxU64dkC1L2nEyNjEPLL6Ij5aFm3kf0NwAZ/tvecsX3rDWE9ddXHJXayDtZ46ttH/ZJ1cukr+NRKk5yUzdBPAFnDzBlxiNmEivHZUl3LaStDn6y32Wf/AL6/7kgQaeh32K5dwDzirjte+Qu3T9J/OQgJ44TPu9jcaOK2SuB43E4u/r4yfC6KUemZWaiQ41AbxSTqcEkOaueGyufkMZunPkHIImWbuV6ajldbjtdkF6x8wl49BCUSiQR4vpnAu45COyjKmHIjmTVw5TvDQ1f4UuPDQjrxEBXX0Eg827mZU87r0UCYMC+tDGW3eZmmMA7GTm80Ju5xcUxOih5Ylr37SfS73a1giTfHM0vGGTKy+H+VqotJ1G0jaqDYzt2CMppR7ls6hR4w5LLGmpW1ANKKQCP0YbdoAD6XmNhut/55MJ05z7A1Uw9fxIZ3S+1sCvUm4KY0gFu2YTXf+4CEHMKvx+ZxuKo1N/9d+nVVP2PCEfvmSFH1p3hwbrgCrpkG+KWHEA/b5wjq+5yqKqDUMsEEgpreFe+5feeBdHqBMKFTOS7kK7rFT3bh+Ojqxg5n+FyaM0Xe/oibSKV7H56LyennTonNYzS4+8FnR6IerpUnc2bqhAa4wG8aGpQ/5L73m+T2LfCDn1YP3a5mKAZwxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01XHYUKNUr5uZoY8W2bVFJCu",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1002"
+          },
+          "name": "lookup_order",
+          "type": "tool_use",
+          "toolset_name": null
+        },
+        {
+          "id": "toolu_01Q54nabidZtonNeTBPhXz46",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "card hold pending authorization order not shipped"
+          },
+          "name": "search_kb",
+          "type": "tool_use",
+          "toolset_name": null
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01XHYUKNUr5uZoY8W2bVFJCu",
+          "content": "ValueError: Invalid order_id '1002'. Format must be 'ORD-<digits>' (for example, 'ORD-1002').",
+          "is_error": true
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Q54nabidZtonNeTBPhXz46",
+          "content": "### orders_and_holds.md\n# Orders & Payment Holds\n\n## `payment_failed_hold` Status\nWhen an order has status `payment_failed_hold`:\n- The customer's bank placed a temporary **pre-authorization hold**, while final capture failed (usually due to an expired card, billing ZIP mismatch, or fraud check).\n- The order **does not ship** while in `payment_failed_hold`.\n- **Resolution:** Ask the customer to update their payment method on the Billing Settings page or confirm their billing ZIP code. Once updated, the order ships within 24 hours and the duplicate pre-authorization hold drops off within 3\u20135 business days.\n\n## `delivered` Status\n- If an order shows `delivered` but the customer cannot locate it, ask them to verify their shipping address and wait 24 hours for carrier scan lag before we issue a free replacement.\n\n### refund_policy.md\n# Refund & Duplicate Charge Policy\n\n## Duplicate Charges\n- Verified duplicate charges are **high urgency** (`billing`).\n- Support agents should log an internal ticket note and escalate for an immediate full refund of the duplicate transaction(s).\n- Refunds post back to the customer's card within **3\u20135 business days**.\n\n## `refund_pending` Orders\n- If an order already has status `refund_pending`, the refund has been submitted to our payment processor and requires no further customer action. Let the customer know the amount and that funds arrive within 3\u20135 business days.\n\n## Post-Cancellation Charges\n- Customers billed within 7 days after canceling a subscription are eligible for a full no-questions-asked refund.",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSvwYKEAgUGAI4AUIIdGhpbmtpbmcSDKt7u/hk4NWI18WIURoMmUhRMHTTWWWXKDPYIjCnbU5XudAQitngomaH6CsKt8pN/4jatx2on8VZjziEgF6pFdMiC0qz3H7iLsu3DdUq3AXW7QWtEhfPDDmVmukLNw1XgPMILijBwF2IeopR1KaFIVQWl9qDPenIgqj+FyHvk+ZfnPBBnGAqkVadT+3c0yE5QKxKlpkqEsTLW07x0VdT3LU2I2O3ZnPery2+OmQhJlwUBT6uRwqK1WwSlYeMb4U8zH3XSqDYqeS39vKhsQWEhvBDST0am4Od4yYYFCrs8WGUThRor3zFbiiemAaRyHHQ09v7F0NGCqayznHx+jBkg7FFDMA4A4VxSojboOcknfaoOIxzrMl49v8etZXJm1dFi21x/adxRcokRoX9P0nMMBabCjpyUjAtFZyqxEbzN5ZDGqVW3IKUbNPQTGRUmVUn8pbQ3jfZ8WW+7ij9eVY0K+nh6Pb01UFidxM4IsN0BTogv3grpYSilQUWoyulw7vrHOJyAiTKitoBcd0HqFfx7LJer5E4wgUYjAQKVgDOKrUhxFYHzt5oft1nsEgA/H8t4ZeCVI+wtxYdWcYeocnKpHALs+peaHdfxHdKxu9OatvQT/gtAD/j7vj0Pa7H8IEYlE8KXTCvpO68x3TZAXi6r/s6OZPS6T3odA+oV3krdwIqLD3L5qrriqYurQ9ktcE2/gDENd7R2ejAGPpOB0WpzMCuCyAa5Whe65pJ4jjfx2YCyXlBxadp2m+WypmtMNGIW9HzR1ZmcODmTwPIE7OF5mzXRBCKbPr5bj/vc9A9tBhNdzRzgSIaEnlUluYKPPZNg7xAJAFpTzQH8+cXattpdN3RNIDjkD9lcyPmxFZ/Vj5pE/uhkWAJsiLUSQCAloIfdtGV59hdaQ99e6H5aaIeWtW5AjEmBeScqvD4PsaDnoAQFER0E42ac8lHX3nicFPDON+Uy+sPOUgMV5Voe0jj66UrYdlNiMQhwAmdmZGVDZMSr602bLMkys+7cOrUljxmmElMtWbwQ3YS5sw16qJGG/x/XbgkHsOujB6TF+kesofRMpW5pnRD+e2lMiYYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0144bzq2CrM41J4GzTKAeqZ4",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "ORD-1002"
+          },
+          "name": "lookup_order",
+          "type": "tool_use",
+          "toolset_name": null
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_0144bzq2CrM41J4GzTKAeqZ4",
+          "content": "{\"order_id\": \"ORD-1002\", \"customer_email\": \"bob@example.com\", \"item\": \"Hardware Starter Kit\", \"status\": \"payment_failed_hold\", \"amount\": 149.0, \"updated_at\": \"2026-12-12\"}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSwggKEAgUGAI4AUIIdGhpbmtpbmcSDMW4xGOg9CWJZa//eBoMJyfhKmh4VChI4zl5IjC9ZlGKC4Ol+uqDe1vLMWKwEP9RBTaycBA+ro7vIcrjJjSuhqkC9sv9+Pp0aTIGoFwq3wfHAwhYqHKZjqSZLdaj9pPHLg49V5zWIKVWJok/8oiTUTWafSJBavE8Ocyw2GgOuVvbhuuXQ2zRlaFmAivXm1qVrLVfA6ZdfvGAbAA1f7W6EYuQyTyeH/GpsldIN415EEhgU4jMih9xT5KDNmcYrk6RfJcGTt2ImqIn6+5DyWt5KNyR56X9DGmAX5tMLXU1uQ/rx5mdzDh3N9zO6ZjziXulMWyh8gOEqWfbLE2Vp3qEhir0irNgmuk/xSjuuwSBvVAW38WmpzhmWuWScad4hRLo/sM8Hw1u3Pgx87cn79oaZZuS/zyXhDUDaxCToiNc1hAJ9N1NXCfQg2+GPe3tRjSrX+Cpab8L6KwKTo+2Nw23Lw3WuVI/M0T2NjGCOYsLqSsQRy+nVml+OWsa906mPDwxNwvyCER//jV+IZpNiwhNpwQNYyl4G8SJLuy6OtTru9Vo6xpJxren4vsshKHQi/56698BffNokRV/jStB6lzxFO5O/14y2QWPe4Jn4tP5N0T8lcDd2/EUdMm75JvHClNfeFv8eHs6YWHe8BzqTBKjq8HJwhnJzaQgaNDswKSWf/l/W/O/f7jsbCzAMuPzCwKV0A2Kk84zTDasxq9Zr7O3CAUoyQthHNbb4qKIjTL4rUGm/5NMxfXLXsIB7490bYwoGUpYQPpnBJwdR9niVKPoDUw6kf0+BpamUCYXLBiJjdS/F4v5f10KIXvbY0pSUiHNtLo+XRxewDxB2WADjmzCZVjyJ7x12RR8Y/wkvB4L4wul3/ne+OpORLWv0dqlWAEh2VoZ/Jf18DJUChzLj6XXHRMvGNAzvmxC/d5Ka3XV+PT6wAXmQu5VwAhzxW48eb+/GMtycozmjilv+QO3O5Pnv6v3OIVN/8WvctndYGXCg0o+bkMKTMLjs3YFj1Q+kFu8z77JRm1K8Sud9rxH6ukyauslBtv54fWxiee7vRVIj81Mk4ATTbyMJIW4GWE0aEKEzl89X3rxBfB/CNna6J5/ZCb+SfpP252HlzuPXIG4+s2kjg8eAQuJRgJn2GNyxA6QEEiVfOfRenGrrIlojXZiJlxlW4rmp6PXS8kdLds7vPGVGiGPHE7z7Q8x/EhJdZ6a29ySyoDLuz4g6B4TsDt0zII/0Z3K4SFYJZUt8Z4LOMW9E5vqJWmxlZi99euFf7iSdoJyRFyGgQlAaEwQ09jds6Fecu6biiaxuVUMMQQcHZxZ7wzb6AGrezy8AtWBDVQMJr4iE2g0h5x18UfCPhzoSwd5ffdddFXLZyP9AJ1h5Y4UGFutEQ4v3DaCl7T7UJWiy7bZQMk3zs+tvslzKQilGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GFW845ddy2Ef7v5iBXTMrR",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "note": "Order ORD-1002 (Hardware Starter Kit, $149.00, bob@example.com) is in payment_failed_hold, so it will not ship. Per orders_and_holds.md, the bank placed a pre-authorization hold while final capture failed (likely expired card, billing ZIP mismatch, or fraud check). Customer should update payment method on Billing Settings or confirm billing ZIP. Once updated, order ships within 24h and the hold drops off within 3-5 business days. Customer reports being blocked and having funds held, so treated as high urgency."
+          },
+          "name": "add_ticket_note",
+          "type": "tool_use",
+          "toolset_name": null
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01GFW845ddy2Ef7v5iBXTMrR",
+          "content": "{\"status\": \"saved\", \"note_id\": 3, \"note\": \"Order ORD-1002 (Hardware Starter Kit, $149.00, bob@example.com) is in payment_failed_hold, so it will not ship. Per orders_and_holds.md, the bank placed a pre-authorization hold while final capture failed (likely expired card, billing ZIP mismatch, or fraud check). Customer should update payment method on Billing Settings or confirm billing ZIP. Once updated, order ships within 24h and the hold drops off within 3-5 business days. Customer reports being blocked and having funds held, so treated as high urgency.\"}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "citations": null,
+          "text": "{\"category\": \"billing\", \"urgency\": \"high\", \"draft_reply\": \"Hi, thank you for reaching out, and I'm sorry for the delay and the worry this has caused. I looked up your order (ORD-1002, Hardware Starter Kit, $149.00). It has not shipped because the payment did not complete. Your bank placed a temporary pre-authorization hold of $149, but the final charge failed. This usually happens when the card has expired, the billing ZIP code doesn't match the card, or the payment was flagged by a fraud check. To fix this, please go to Billing Settings and update your payment method, or confirm that your billing ZIP code is correct. Once that's done, your order will ship within 24 hours. The temporary hold should drop off your card within 3 to 5 business days after that. If you run into any trouble updating your payment details, reply here and we will help you right away.\"}",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
